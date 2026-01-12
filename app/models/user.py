@@ -1,5 +1,6 @@
-from app import db
+from app.extensions import db
 from hashlib import sha512
+
 
 class User(db.Model):
     __tablename__ = 'users'
@@ -14,3 +15,10 @@ class User(db.Model):
 
     def check_password(self, password) -> bool:
         return sha512(password.encode('utf-8')).hexdigest() == self.password
+
+    def to_dict(self):
+        return {
+            'id': self.id,
+            'username': self.username,
+            'email': self.email,
+        }
