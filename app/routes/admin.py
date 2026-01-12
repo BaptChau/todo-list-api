@@ -1,15 +1,19 @@
-from flask import Blueprint
+from flask import Blueprint, request
+import json
+admin_bp = Blueprint('admin', __name__)
 
-admin = Blueprint('admin', __name__)
-
-@admin.route('/register', methods=['POST'])
+@admin_bp.route('/register', methods=['POST'])
 def register():
-    pass
+    name = request.json['name']
+    email = request.json['email']
+    password = request.json['password']
 
-@admin.route('/login', methods=['POST'])
+    return json.dumps({'name': name, 'email': email, 'password': password})
+
+@admin_bp.route('/login', methods=['POST'])
 def login():
     pass
-@admin.route('/logout', methods=['POST'])
+@admin_bp.route('/logout', methods=['POST'])
 def logout():
     pass
 

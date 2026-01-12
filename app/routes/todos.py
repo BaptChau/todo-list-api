@@ -1,23 +1,23 @@
 from flask import Blueprint
 
-todos = Blueprint('todos', __name__)
+todos_bp = Blueprint('todos', __name__)
 
-@todos.route('/todos', methods=['GET'])
+@todos_bp.route('/todos', methods=['GET'])
 def todos_index():
     pass
 
-@todos.route('/todos/<todo_id>', methods=['GET'])
+@todos_bp.route('/todos/<todo_id>', methods=['GET'])
 def todos_detail(todo_id: int):
     pass
 
-@todos.route('/todos', methods=['POST'])
+@todos_bp.route('/todos', methods=['POST'])
 def todos_create():
     pass
 
-@todos.route('/todos', methods=['PUT'])
+@todos_bp.route('/todos', methods=['PUT'])
 def todos_update():
     pass
 
-@todos.route('/todos', methods=['DELETE'])
+@todos_bp.route('/todos', methods=['DELETE'])
 def todos_delete():
     pass
